@@ -1,0 +1,34 @@
+<div class="results-container">
+    <div class="summary-bar {{ label | lower | replace(' ', '-') }}">
+        <span class="verdict">{{ label }} &mdash; {{ "%.0f" | format(confidence) }}% AI Likelihood</span>
+        <span class="stats">
+            Raw Score: {{ "%.4f" | format(score) }} |
+            PPL: {{ "%.1f" | format(ppl) }} |
+            X-PPL: {{ "%.1f" | format(x_ppl) }} |
+            {{ n_tokens }} tokens, {{ n_sentences }} sentences |
+            {{ "%.1fs" | format(duration_s) }}
+        </span>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-panel">
+            {{ gauge_html | safe }}
+        </div>
+
+        <div class="chart-panel">
+            {{ burst_chart_html | safe }}
+        </div>
+    </div>
+
+    <div class="chart-panel full-width">
+        {{ ppl_chart_html | safe }}
+    </div>
+
+    <div class="chart-panel full-width">
+        <h3>Per-Sentence Analysis</h3>
+        <p class="hint">Hover over each sentence for details. Green = human-like, Red = AI-like, Gray = too short to score.</p>
+        <div class="heatmap">
+            {{ heatmap_html | safe }}
+        </div>
+    </div>
+</div>

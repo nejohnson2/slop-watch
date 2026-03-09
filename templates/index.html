@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="input-section">
+    <form hx-post="/analyze" hx-target="#results" hx-indicator="#loading">
+        <textarea
+            name="text"
+            placeholder="Paste text here to analyze..."
+            rows="10"
+            maxlength="{{ max_length }}"
+            required
+        ></textarea>
+        <div class="form-footer">
+            <span class="char-hint">Max {{ max_length }} characters</span>
+            <button type="submit">Analyze</button>
+        </div>
+    </form>
+
+    <div id="loading" class="htmx-indicator">
+        <div class="spinner"></div>
+        <p>Analyzing text through both models...</p>
+    </div>
+</section>
+
+<section id="results"></section>
+{% endblock %}
